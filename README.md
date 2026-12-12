@@ -4,7 +4,9 @@ NBA data turned into videos, animated GIFs and dashboards: the current season's 
 
 ## Season map video
 
-[▶ Watch `nba_map.mp4`](nba_map.mp4): a vertical video (1080 × 1920, 60 fps, ~86 s, with voice-over) placing all 30 teams on offensive vs defensive rating, then telling the story beat by beat: quadrants, the complete team, the best offense, the defense club, last five games. This copy shows the 2026-27 season as of December 12; team picks and captions are computed from live nba.com stats, so a new run tells the current story. The timed narration is in [`nba_map_script.txt`](nba_map_script.txt).
+[![9-second extract of the video](nba_map_extract.gif)](nba_map.mp4)
+
+*A 9-second extract, without sound.* [▶ Watch `nba_map.mp4`](nba_map.mp4): a vertical video (1080 × 1920, 60 fps, ~86 s, with voice-over) placing all 30 teams on offensive vs defensive rating, then telling the story beat by beat: quadrants, the complete team, the best offense, the defense club, last five games. This copy shows the 2026-27 season as of December 12; team picks and captions are computed from live nba.com stats, so a new run tells the current story. The timed narration is in [`nba_map_script.txt`](nba_map_script.txt).
 
 ## Injury atlas
 
