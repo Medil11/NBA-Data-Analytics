@@ -1,4 +1,12 @@
-# nba-injury-atlas
+# NBA Data Analytics
+
+NBA data turned into videos, animated GIFs and dashboards: the current season's team map, and where players get hurt.
+
+## Season map video
+
+[▶ Watch `nba_map.mp4`](nba_map.mp4): a vertical video (1080 × 1920, 60 fps, ~86 s, with voice-over) placing all 30 teams on offensive vs defensive rating, then telling the story beat by beat: quadrants, the complete team, the best offense, the defense club, last five games. This copy shows the 2026-27 season as of December 12; team picks and captions are computed from live nba.com stats, so a new run tells the current story. The timed narration is in [`nba_map_script.txt`](nba_map_script.txt).
+
+## Injury atlas
 
 **Where do NBA players get hurt, and what does it cost?** Two animated GIFs and three [marimo](https://marimo.io) dashboards built from injured-list placements, game logs and salaries (the first GIF covers seasons 2018-19 to 2022-23, the second 2010-11 to 2022-23).
 
@@ -46,6 +54,7 @@ The second GIF (720 × 900, ~22 s, ~2.5 MB) chains three scenes:
 | `nba_body_map.py` | marimo dashboard: interactive body map |
 | `get_data.py` | Rebuilds `data/` in one command: Kaggle injuries + game logs, checks the salary files |
 | `fetch_games.py` | Downloads game logs (`nba_api`) |
+| `make_map_video.py` | Builds `nba_map.mp4` and `nba_map_script.txt` (live stats, Pillow frames, Piper voice-over, ffmpeg) |
 
 ## Setup
 
@@ -55,6 +64,15 @@ npx skills add anthropics/skills@slack-gif-creator -g -y   # GIF utilities (GIFB
 ```
 
 `make_gif.py` uses Windows fonts (`C:/Windows/Fonts`: Rockwell Extra Bold, Arial). On another system, adapt `FONTS`, `SLAB`, `BOLD`, `REG`.
+
+The video also needs [ffmpeg](https://ffmpeg.org) on PATH and a voice, downloaded once:
+
+```bash
+python -m piper.download_voices en_US-ljspeech-high --data-dir data/voice   # public-domain voice
+python make_map_video.py                                                    # -> nba_map.mp4 (~5 min)
+```
+
+The video script downloads the NBA and team logos from ESPN's CDN. They are trademarks: check the rights before republishing the video.
 
 ## Data (not in the repo: the `data/` folder is git-ignored)
 

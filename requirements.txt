@@ -7,3 +7,4 @@ imageio
 requests
 nba_api
 kagglehub
+piper-tts
