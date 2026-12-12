@@ -44,6 +44,7 @@ The second GIF (720 × 900, ~22 s, ~2.5 MB) chains three scenes:
 | `prep.py` | Player-season table: salary, games missed, cost (used by the dashboard) |
 | `nba_injuries.py` | marimo dashboard: cost of absences by franchise, season, player |
 | `nba_body_map.py` | marimo dashboard: interactive body map |
+| `get_data.py` | Rebuilds `data/` in one command: Kaggle injuries + game logs, checks the salary files |
 | `fetch_games.py` | Downloads game logs (`nba_api`) |
 
 ## Setup
@@ -57,6 +58,8 @@ npx skills add anthropics/skills@slack-gif-creator -g -y   # GIF utilities (GIFB
 
 ## Data (not in the repo: the `data/` folder is git-ignored)
 
+`python get_data.py` downloads everything that can be downloaded (injuries and game logs), keeps files already there, and lists any missing salary file.
+
 - **Injuries:** Kaggle dataset [`loganlauton/nba-injury-stats-1951-2023`](https://www.kaggle.com/datasets/loganlauton/nba-injury-stats-1951-2023) (from Pro Sports Transactions), up to April 2023. Save it as `data/injuries_kaggle.csv`. Check its license.
   ```python
   import kagglehub; print(kagglehub.dataset_download("loganlauton/nba-injury-stats-1951-2023"))
@@ -68,7 +71,7 @@ npx skills add anthropics/skills@slack-gif-creator -g -y   # GIF utilities (GIFB
 ## Usage
 
 ```bash
-python fetch_games.py                       # once
+python get_data.py                          # once: builds data/
 python make_gif.py                          # -> body_map.gif (~2 min)
 python -m marimo run nba_injuries.py        # cost-of-absences dashboard
 python -m marimo run nba_body_map.py        # interactive body map
